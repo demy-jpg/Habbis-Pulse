@@ -1,0 +1,92 @@
+:root {
+  --cursor-size: 20px;
+  --cursor-color: rgba(255,255,255,0.8);
+  --cursor-shadow: rgba(255,255,255,0.6);
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background-color: #ff6b35;
+    color: #0f0e17;
+  }
+  :focus-visible {
+    outline: 2px solid #ff6b35;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Ticket-stub shape: two notches cut into the left/right edges, like a real
+     ticket. Used on event cards and the checkout summary — the signature
+     visual motif of the site. */
+  .ticket-stub {
+    position: relative;
+    background-color: #1e1b2e;
+    border: 1px solid #2e2a3d;
+    border-radius: 0.5rem;
+  }
+  .ticket-stub::before,
+  .ticket-stub::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    background: #0f0e17;
+    border: 1px solid #2e2a3d;
+    border-radius: 9999px;
+    transform: translateY(-50%);
+  }
+  .ticket-stub::before {
+    left: -11px;
+  }
+  .ticket-stub::after {
+    right: -11px;
+  }
+  .ticket-tear {
+    border-left: 2px dashed #2e2a3d;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-stub bg-spotlight px-6 py-3 font-semibold text-night transition hover:bg-marquee focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spotlight disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-stub border border-night-line bg-transparent px-6 py-3 font-semibold text-mist transition hover:border-spotlight hover:text-spotlight;
+  }
+  .label-eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-spotlight;
+  }
+}
+
+/* Custom floating cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  margin: calc(-1 * var(--cursor-size) / 2) 0 0 calc(-1 * var(--cursor-size) / 2);
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, var(--cursor-color), rgba(255,255,255,0));
+  box-shadow: 0 0 15px var(--cursor-shadow);
+  mix-blend-mode: difference;
+  transition: transform 0.08s ease-out;
+}
+
+@keyframes blink {
+  0%, 50% { border-right-color: transparent; }
+  51%, 100% { border-right-color: currentColor; }
+}
+
+.blink-cursor {
+  border-right: 2px solid;
+  animation: blink 1s steps(2, start) infinite;
+}
